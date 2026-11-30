@@ -313,9 +313,9 @@
    ===================================================================== */
 
 // Stand der Liste (Datum und Uhrzeit bei Änderungen anpassen)
-const STAND = "26.11.2026, 14:47 Uhr";
+const STAND = "30.11.2026, 09:58 Uhr";
 
-const FAMILIEN = 49;  // Familien, die sich bisher beteiligt haben
+const FAMILIEN = 50;  // Familien, die sich bisher beteiligt haben
 const KINDER = 317;   // Anzahl Kinder an der Schule
 
 /* BEDARF: Was wird gebraucht?
@@ -329,7 +329,7 @@ const BEDARF = [
   { key:"Betreuung Stationen/Stände", einheit:"(Groß-)Eltern|(Groß-)Eltern", mal:true, soll:4, nullAus:true, abgabe:null },
   { key:"Schreibmaterialien für das Glücksrad", einheit:"", soll:null, regel:"Bleistifte, Radiergummis, Buntstifte als kleine Preise" },
   { key:"Weihnachtsgebäck (Plätzchen, Lebkuchen usw.)", einheit:"Dose/Tüte|Dosen/Tüten", soll:null },
-  { key:"Mandeln",          einheit:"Packung (je 200g)|Packungen (je 200g)", soll:30, regel:"für gebrannte Mandeln" },
+  { key:"Mandeln (ganz und ungeschält)", einheit:"Packung (je 200g)|Packungen (je 200g)", soll:30, regel:"für gebrannte Mandeln" },
   { key:"Bratwürste (Schwein)", einheit:"Stück|Stück",    soll:160 },
   { key:"Bratwürste (Geflügel)",  einheit:"Stück|Stück",       soll:160 },
   { key:"Ketchup",           einheit:"Quetschflasche|Quetschflaschen",  soll:5 },
@@ -385,6 +385,8 @@ const ZUSAGEN = [
 
   { klasse:"8a",  key:"Pappteller",             menge:100 },
   { klasse:"8a",  key:"Schreibmaterialien für das Glücksrad", menge:null, stumm:true, anzeige:"1× Preise für das Glücksrad" },
+  { klasse:"8a",  key:"Bratwürste (Schwein)",   menge:10 },
+  { klasse:"8a",  key:"Mandeln (ganz und ungeschält)", menge:5, anzeige:"Mandeln (1000g)" },
 
   { klasse:"8b",  key:"Kuchen",                 menge:2 },
   { klasse:"8b",  key:"Betreuung Bastelstation",  menge:1 },
