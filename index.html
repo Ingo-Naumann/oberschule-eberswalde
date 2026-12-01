@@ -253,7 +253,7 @@
         <div><b>Dienstag, 22.12.2026</b><br><span class="muted">innerhalb der regulären Schulzeit</span></div>
         <div><b>8:00 – 13:00 Uhr</b><br><span class="muted">für alle Schülerinnen und Schüler der Klassen 7 bis 10</span></div>
         <div><b>Rückmeldung bis Fr., 27.11.2026</b><br><span class="muted">bei Ingo Naumann (0172 7825933)</span></div>
-        <div><b>Abgabe der Spenden bis spätestens 21.12.2026</b><br><span class="muted">im Sekretariat der Schule</span></div>
+        <div><b>Abgabe der Spenden im Sekretariat der Schule</b><br><span class="muted"><b>Kuchen und Schokofrüchte:</b> am 21.12.2026 · <b>alles andere:</b> bis spätestens 21.12.2026</span></div>
       </div>
       <p class="lead">Die Kinder unserer Schule sollen auf dem Weihnachtsmarkt ein kostenloses Angebot an Getränken und Speisen erhalten. Dafür bitten wir alle Klassen um entsprechende Beiträge. Außerdem werden Eltern und Großeltern gesucht, die Aktivitäten an verschiedenen Stationen/Ständen anbieten. Hier sehen Sie, was insgesamt gebraucht wird und was aus den Klassen bereits zugesagt wurde:</p>
 
@@ -313,7 +313,7 @@
    ===================================================================== */
 
 // Stand der Liste (Datum und Uhrzeit bei Änderungen anpassen)
-const STAND = "01.12.2026, 10:00 Uhr";
+const STAND = "01.12.2026, 10:07 Uhr";
 
 const FAMILIEN = 51;  // Familien, die sich bisher beteiligt haben
 const KINDER = 317;   // Anzahl Kinder an der Schule
@@ -323,7 +323,7 @@ const KINDER = 317;   // Anzahl Kinder an der Schule
    proKind  = Richtwert je Kind → Soll = aufgerundet(KINDER × proKind)
    soll     = alternativ fester Wert (null = kein Zielwert)
    regel    = Erklärung des Richtwerts (wird angezeigt)
-   abgabe   = Abgabetermin (Standard: 21.12.; Kuchen 22.12.; null = entfällt)
+   abgabe   = Abgabetermin (Standard: 21.12.; Kuchen 21.12.; null = entfällt)
    ANNAHMEN: Die Richtwerte sind Schätzungen und bitte anpassen! */
 const BEDARF = [
   { key:"Betreuung Stationen/Stände", einheit:"(Groß-)Eltern|(Groß-)Eltern", mal:true, soll:4, nullAus:true, abgabe:null },
@@ -334,7 +334,7 @@ const BEDARF = [
   { key:"Bratwürste (Geflügel)",  einheit:"Stück|Stück",       soll:160 },
   { key:"Ketchup",           einheit:"Quetschflasche|Quetschflaschen",  soll:5 },
   { key:"Senf",              einheit:"Quetschflasche|Quetschflaschen",  soll:5 },
-  { key:"Kuchen",            einheit:"Kuchen|Kuchen",     soll:15, abgabe:"22.12." },
+  { key:"Kuchen",            einheit:"Kuchen|Kuchen",     soll:15, abgabe:"21.12." },
   { key:"Waffelteig",        einheit:"Liter|Liter",       soll:30 },
   { key:"Kinderpunsch",      einheit:"Flasche (je 1 Liter)|Flaschen (je 1 Liter)",  soll:25 },
   { key:"Milch",             einheit:"Liter|Liter",       soll:16, regel:"für Kakao" },
@@ -347,7 +347,7 @@ const BEDARF = [
   { key:"Betreuung Grillstation", einheit:"Eltern|Eltern", mal:true, soll:1, abgabe:null },
   { key:"Betreuung Kuchenstand", einheit:"Eltern|Eltern", mal:true, soll:1, abgabe:null },
   { key:"Glühweinkocher",    einheit:"Gerät|Geräte",      soll:1 },
-  { key:"Schokofrüchte",     einheit:"Portion|Portionen", soll:null, abgabe:"22.12." },
+  { key:"Schokofrüchte",     einheit:"Portion|Portionen", soll:null, abgabe:"21.12." },
   { key:"Zuckerstangen",     einheit:"",                  soll:null },
 ];
 BEDARF.forEach(b=>{ if(b.soll===undefined) b.soll = Math.ceil(KINDER*b.proKind - 1e-9); });
