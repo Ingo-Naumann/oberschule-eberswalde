@@ -313,7 +313,7 @@
    ===================================================================== */
 
 // Stand der Liste (Datum und Uhrzeit bei Änderungen anpassen)
-const STAND = "03.12.2026, 09:45 Uhr";
+const STAND = "03.12.2026, 09:58 Uhr";
 
 const FAMILIEN = 55;  // Familien, die sich bisher beteiligt haben
 const KINDER = 317;   // Anzahl Kinder an der Schule
@@ -329,13 +329,13 @@ const BEDARF = [
   { key:"Betreuung Stationen/Stände", einheit:"(Groß-)Eltern|(Groß-)Eltern", mal:true, soll:8, summeBetreuung:true, abgabe:null },
   { key:"Schreibmaterialien für das Glücksrad", einheit:"", soll:null, regel:"Bleistifte, Radiergummis, Buntstifte als kleine Preise" },
   { key:"Weihnachtsgebäck (Plätzchen, Lebkuchen usw.)", einheit:"Dose/Tüte|Dosen/Tüten", soll:null },
-  { key:"Mandeln (ganz und ungeschält)", einheit:"Packung (je 200g)|Packungen (je 200g)", soll:30, regel:"für gebrannte Mandeln" },
-  { key:"Brötchen",         einheit:"Stück|Stück",       soll:320 },
+  { key:"Mandeln (ganz und ungeschält)", einheit:"Packung (je 200g)|Packungen (je 200g)", soll:30, ohneKlasse:12, regel:"für gebrannte Mandeln" },
+  { key:"Brötchen",         einheit:"Stück|Stück",       soll:320, ohneKlasse:50 },
   { key:"Bratwürste (Schwein)", einheit:"Stück|Stück",    soll:160 },
   { key:"Bratwürste (Geflügel)",  einheit:"Stück|Stück",       soll:160 },
   { key:"Ketchup",           einheit:"Quetschflasche|Quetschflaschen",  soll:5 },
   { key:"Senf",              einheit:"Quetschflasche|Quetschflaschen",  soll:5 },
-  { key:"Kuchen",            einheit:"Kuchen|Kuchen",     soll:15, abgabe:"21.12." },
+  { key:"Kuchen",            einheit:"Kuchen|Kuchen",     soll:15, ohneKlasse:1, abgabe:"21.12." },
   { key:"Waffelteig",        einheit:"Liter|Liter",       soll:30 },
   { key:"Kinderpunsch",      einheit:"Flasche (je 1 Liter)|Flaschen (je 1 Liter)",  soll:25 },
   { key:"Milch",             einheit:"Liter|Liter",       soll:16, regel:"für Kakao" },
@@ -458,7 +458,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&
 // Je Posten summieren
 const rows = BEDARF.map(b=>{
   const z = ZUSAGEN.filter(x=>x.key===b.key || (x.auch||[]).includes(b.key));
-  const summe = b.gedeckt ? b.soll : z.reduce((s,x)=>s+(x.menge||0),0);
+  const summe = b.gedeckt ? b.soll : z.reduce((s,x)=>s+(x.menge||0),0) + (b.ohneKlasse||0);   // ohneKlasse: Zusagen ohne Klassenzuordnung
   const ohneMenge = z.filter(x=>x.menge==null).length;
   return {...b, z, summe, eff: b.voll ? Math.max(b.soll,summe) : summe, ohneMenge, klassen:[...new Set(z.map(x=>x.klasse))]};
 });
