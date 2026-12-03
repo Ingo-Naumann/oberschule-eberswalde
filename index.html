@@ -313,9 +313,9 @@
    ===================================================================== */
 
 // Stand der Liste (Datum und Uhrzeit bei Änderungen anpassen)
-const STAND = "03.12.2026, 16:06 Uhr";
+const STAND = "03.12.2026, 16:29 Uhr";
 
-const FAMILIEN = 61;  // 61 - 1 (Kuchen weniger) + 1 (neue Familie 9b)  // Familien, die sich bisher beteiligt haben
+const FAMILIEN = 62;  // Familien, die sich bisher beteiligt haben
 const KINDER = 317;   // Anzahl Kinder an der Schule
 
 /* BEDARF: Was wird gebraucht?
@@ -326,10 +326,10 @@ const KINDER = 317;   // Anzahl Kinder an der Schule
    abgabe   = Abgabetermin (Standard: 21.12.; Kuchen 21.12.; null = entfällt)
    ANNAHMEN: Die Richtwerte sind Schätzungen und bitte anpassen! */
 const BEDARF = [
-  { key:"Betreuung Stationen/Stände", einheit:"(Groß-)Eltern|(Groß-)Eltern", mal:true, soll:8, summeBetreuung:true, abgabe:null },
+  { key:"Betreuung Stationen/Stände", einheit:"(Groß-)Eltern|(Groß-)Eltern", mal:true, soll:7, festZugesagt:7, summeBetreuung:true, abgabe:null },
   { key:"Schreibmaterialien für das Glücksrad", einheit:"", soll:null, regel:"Bleistifte, Radiergummis, Buntstifte als kleine Preise" },
   { key:"Weihnachtsgebäck (Plätzchen, Lebkuchen usw.)", einheit:"Dose/Tüte|Dosen/Tüten", soll:null },
-  { key:"Mandeln (ganz und ungeschält)", einheit:"Packung (je 200g)|Packungen (je 200g)", soll:30, regel:"für gebrannte Mandeln" },
+  { key:"Mandeln (ganz und ungeschält)", einheit:"Tüte (je 200g)|Tüten (je 200g)", soll:30, regel:"für gebrannte Mandeln" },
   { key:"Brötchen",         einheit:"Stück|Stück",       soll:320 },
   { key:"Bratwürste (Schwein)", einheit:"Stück|Stück",    soll:160 },
   { key:"Bratwürste (Geflügel)",  einheit:"Stück|Stück",       soll:160 },
@@ -361,7 +361,7 @@ BEDARF.forEach(b=>{ if(b.soll===undefined) b.soll = Math.ceil(KINDER*b.proKind -
    notiz  = optionaler Zusatz (z. B. "3–4 Flaschen") */
 const ZUSAGEN = [
   { klasse:"7a",  key:"Kuchen",                 menge:1 },
-  { klasse:"7a",  key:"Zuckerstangen",          menge:null, stumm:true, anzeige:"2× Zuckerstangen" },
+  { klasse:"7a",  key:"Zuckerstangen",          menge:null, stumm:true, anzeige:"4× Zuckerstangen", zusagen:4 },
   { klasse:"7a",  key:"Betreuung Bastelstation",  menge:1 },
   { klasse:"7a",  key:"Milch",                  menge:4 },
   { klasse:"7a",  key:"Ketchup",                menge:1 },
@@ -371,9 +371,9 @@ const ZUSAGEN = [
   { klasse:"7a",  key:"Kinderpunsch",           menge:10 },   // 5 + 5
   { klasse:"7a",  key:"Servietten",             menge:235 },
   { klasse:"7a",  key:"Holzkohlebriketts",      menge:5, kg:true },
-  { klasse:"7a",  key:"Mandeln (ganz und ungeschält)", menge:5, anzeige:"Mandeln (1 kg)" },
+  { klasse:"7a",  key:"Mandeln (ganz und ungeschält)", menge:8, anzeige:"Mandeln (je 200g)" },   // 5 + 2 + 1
   { klasse:"7a",  key:"Pappbecher",             menge:120 },
-  { klasse:"7a",  key:"Schreibmaterialien für das Glücksrad", menge:null, stumm:true, anzeige:"1× Preise für das Glücksrad" },
+  { klasse:"7a",  key:"Schreibmaterialien für das Glücksrad", menge:null, stumm:true, anzeige:"2× Preise für das Glücksrad", zusagen:2 },
 
   { klasse:"7b",  key:"Ketchup",                menge:1 },
   { klasse:"7b",  key:"Senf",                   menge:1 },
@@ -428,6 +428,7 @@ const ZUSAGEN = [
   { klasse:"10a", key:"Kuchen",                 menge:1 },
   { klasse:"10a", key:"Holzkohlebriketts",      menge:5, kg:true },
   { klasse:"10a", key:"Betreuung Grillstation",  menge:1 },
+  { klasse:"10a", key:"Mandeln (ganz und ungeschält)", menge:3, anzeige:"Mandeln (je 200g)" },
   { klasse:"10a", key:"Kinderpunsch",           menge:3 },
   { klasse:"10a", key:"Betreuung Kuchenstand",  menge:1 },
   { klasse:"10a", key:"Bratwürste (Geflügel)",   menge:36 },
@@ -470,8 +471,8 @@ const rows = BEDARF.map(b=>{
 rows.forEach(r=>{
   if(!r.summeBetreuung) return;
   const andere = rows.filter(o=>o!==r && o.key.startsWith("Betreuung "));
-  r.summe = andere.reduce((a,o)=>a+o.summe,0);
-  r.eff   = andere.reduce((a,o)=>a+Math.min(o.summe,o.soll),0);
+  r.summe = r.festZugesagt!=null ? r.festZugesagt : andere.reduce((a,o)=>a+o.summe,0);
+  r.eff   = r.festZugesagt!=null ? r.festZugesagt : andere.reduce((a,o)=>a+Math.min(o.summe,o.soll),0);
   r.klassen = [...new Set(andere.flatMap(o=>o.klassen))];
 });
 
