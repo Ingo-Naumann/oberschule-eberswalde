@@ -253,7 +253,7 @@
         <div><b>Dienstag, 22.12.2026</b><br><span class="muted">innerhalb der regulären Schulzeit</span></div>
         <div><b>8:00 – 13:00 Uhr</b><br><span class="muted">für alle Schülerinnen und Schüler der Klassen 7 bis 10</span></div>
         <div><b>Rückmeldung bis Fr., 27.11.2026</b><br><span class="muted">bei Ingo Naumann (0172 7825933)</span></div>
-        <div><b>Abgabe der Spenden im Sekretariat der Schule ab dem 30.11.2026</b><br><span class="muted"><b>Brötchen, Kuchen und Schokofrüchte:</b> am 21.12.2026 · <b>alles andere:</b> vom 30.11.2026 bis spätestens 21.12.2026</span></div>
+        <div><b>Abgabe der Spenden im Sekretariat der Schule ab dem 30.11.2026</b><br><span class="muted"><b>Kuchen und Schokofrüchte:</b> am 21.12.2026 · <b>Brötchen</b> frisch vom selben Tag am 22.12.2026 · <b>alles andere:</b> vom 30.11.2026 bis spätestens 21.12.2026</span></div>
       </div>
       <p class="lead">Die Kinder unserer Schule sollen auf dem Weihnachtsmarkt ein kostenloses Angebot an Getränken und Speisen erhalten. Dafür bitten wir alle Klassen um entsprechende Beiträge. Außerdem werden Eltern und Großeltern gesucht, die Aktivitäten an verschiedenen Stationen/Ständen anbieten. Hier sehen Sie, was insgesamt gebraucht wird und was aus den Klassen bereits zugesagt wurde:</p>
 
@@ -313,9 +313,9 @@
    ===================================================================== */
 
 // Stand der Liste (Datum und Uhrzeit bei Änderungen anpassen)
-const STAND = "02.12.2026, 21:45 Uhr";
+const STAND = "03.12.2026, 09:45 Uhr";
 
-const FAMILIEN = 54;  // Familien, die sich bisher beteiligt haben
+const FAMILIEN = 55;  // Familien, die sich bisher beteiligt haben
 const KINDER = 317;   // Anzahl Kinder an der Schule
 
 /* BEDARF: Was wird gebraucht?
@@ -371,6 +371,7 @@ const ZUSAGEN = [
   { klasse:"7a",  key:"Kinderpunsch",           menge:10 },   // 5 + 5
   { klasse:"7a",  key:"Servietten",             menge:235 },
   { klasse:"7a",  key:"Holzkohlebriketts",      menge:5, kg:true },
+  { klasse:"7a",  key:"Mandeln (ganz und ungeschält)", menge:5, anzeige:"Mandeln (1 kg)" },
   { klasse:"7a",  key:"Pappbecher",             menge:120 },
   { klasse:"7a",  key:"Schreibmaterialien für das Glücksrad", menge:null, stumm:true, anzeige:"1× Preise für das Glücksrad" },
 
@@ -435,6 +436,7 @@ const ZUSAGEN = [
   { klasse:"10b", key:"Pappbecher",             menge:null, anzeige:"Pappbecher/-teller", auch:["Pappteller"] },
   { klasse:"10b", key:"Bratwürste (Geflügel)",   menge:12 },
   { klasse:"10b", key:"Servietten",             menge:100 },
+  { klasse:"10b", key:"Brötchen",               menge:60 },
 
   { klasse:"10c", key:"Kinderpunsch",           menge:5 },
   { klasse:"10c", key:"Weihnachtsgebäck (Plätzchen, Lebkuchen usw.)", menge:null, stumm:true, anzeige:"3× Lebkuchen", zusagen:3 },
